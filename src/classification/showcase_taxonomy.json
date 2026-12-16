@@ -1,0 +1,220 @@
+{
+  "categories": [
+    {
+      "id": "1",
+      "label": "Story structure",
+      "subcategories": [
+        "Premise",
+        "Inciting event",
+        "Turning point",
+        "Escalation",
+        "Midpoint",
+        "Climax",
+        "Resolution",
+        "Sequence"
+      ]
+    },
+    {
+      "id": "2",
+      "label": "Character",
+      "subcategories": [
+        "Objective",
+        "Motivation",
+        "Obstacle",
+        "Contradiction",
+        "Flaw",
+        "Strength",
+        "Agency",
+        "Arc"
+      ]
+    },
+    {
+      "id": "3",
+      "label": "Conflict",
+      "subcategories": [
+        "External conflict",
+        "Internal conflict",
+        "Interpersonal conflict",
+        "Competing goals",
+        "Stakes",
+        "Dilemma",
+        "Power shift",
+        "Compromise"
+      ]
+    },
+    {
+      "id": "4",
+      "label": "Scene construction",
+      "subcategories": [
+        "Scene objective",
+        "Setup",
+        "Complication",
+        "Reversal",
+        "Outcome",
+        "Entrance",
+        "Exit",
+        "Beat progression"
+      ]
+    },
+    {
+      "id": "5",
+      "label": "Dialogue",
+      "subcategories": [
+        "Voice",
+        "Subtext",
+        "Question and answer",
+        "Silence",
+        "Interruption",
+        "Economy",
+        "Rhythm",
+        "Exposition"
+      ]
+    },
+    {
+      "id": "6",
+      "label": "Action prose",
+      "subcategories": [
+        "Observable behavior",
+        "Physical interaction",
+        "Specificity",
+        "Conciseness",
+        "Action sequence",
+        "Cause and effect",
+        "Spatial clarity",
+        "Action dialogue balance"
+      ]
+    },
+    {
+      "id": "7",
+      "label": "Visual storytelling",
+      "subcategories": [
+        "Composition",
+        "Object detail",
+        "Visual contrast",
+        "Blocking",
+        "Movement",
+        "Perspective",
+        "Visual metaphor",
+        "Reveal through image"
+      ]
+    },
+    {
+      "id": "8",
+      "label": "Theme and tone",
+      "subcategories": [
+        "Theme",
+        "Motif",
+        "Irony",
+        "Mood",
+        "Atmosphere",
+        "Genre expectation",
+        "Emotional contrast",
+        "Ambiguity"
+      ]
+    },
+    {
+      "id": "9",
+      "label": "Pacing",
+      "subcategories": [
+        "Scene duration",
+        "Momentum",
+        "Pause",
+        "Acceleration",
+        "Deceleration",
+        "Transition",
+        "Compression"
+      ]
+    },
+    {
+      "id": "10",
+      "label": "Audience understanding",
+      "subcategories": [
+        "Information order",
+        "Context",
+        "Setup and payoff",
+        "Foreshadowing",
+        "Dramatic irony",
+        "Surprise",
+        "Suspense"
+      ]
+    },
+    {
+      "id": "11",
+      "label": "Setting",
+      "subcategories": [
+        "Location",
+        "Time",
+        "Environment",
+        "Social context",
+        "World rules",
+        "Production practicality",
+        "Sense of place"
+      ]
+    },
+    {
+      "id": "12",
+      "label": "Character relationships",
+      "subcategories": [
+        "Alliance",
+        "Rivalry",
+        "Trust",
+        "Status",
+        "Intimacy",
+        "Negotiation",
+        "Change in relationship"
+      ]
+    },
+    {
+      "id": "13",
+      "label": "Revision",
+      "subcategories": [
+        "Clarity",
+        "Consistency",
+        "Redundancy",
+        "Specificity of intent",
+        "Alternative wording",
+        "Structural revision",
+        "Continuity check"
+      ]
+    },
+    {
+      "id": "14",
+      "label": "Screenplay formatting",
+      "subcategories": [
+        "Scene heading",
+        "Action paragraph",
+        "Character cue",
+        "Parenthetical",
+        "Dialogue block",
+        "Transition",
+        "Page readability"
+      ]
+    },
+    {
+      "id": "15",
+      "label": "Genre and atmosphere",
+      "subcategories": [
+        "Comedy",
+        "Drama",
+        "Mystery",
+        "Adventure",
+        "Romance",
+        "Tension",
+        "Genre blending"
+      ]
+    },
+    {
+      "id": "16",
+      "label": "Production awareness",
+      "subcategories": [
+        "Cast economy",
+        "Location economy",
+        "Prop clarity",
+        "Sound cue",
+        "Practical action",
+        "Scene feasibility",
+        "Readable direction"
+      ]
+    }
+  ]
+}

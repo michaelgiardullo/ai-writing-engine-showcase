@@ -1,0 +1,2 @@
+# Separate environment: exact SDK version exercised by protocol tests.
+mcp==1.30.0

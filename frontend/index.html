@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Writing Engine</title>
+    <link rel="stylesheet" href="/static/styles.css?v=draft-timestamps1">
+    <link rel="stylesheet" href="/static/studio.css?v=exchange-edits1">
+</head>
+<body>
+
+<header>
+    <div class="brand">AI Writing Engine</div>
+    <span id="server-status">Connecting...</span>
+</header>
+
+<nav>
+    <button class="tab active" data-page="builder">Builder</button>
+    <button class="tab" data-page="writer">Writer</button>
+    <button class="tab" data-page="jobs">Jobs <span id="jobs-alert-count" class="pipeline-tab-badge" hidden></span></button>
+</nav>
+
+
+
+<main>
+
+<section id="builder" class="page">
+
+    <h1>Knowledge Builder</h1>
+    <p class="muted">Add a book or screenplay, build its knowledge, and test what the engine can retrieve.</p>
+
+    <div id="builder-runtime-status" class="builder-runtime" role="status" aria-live="polite">
+        <div><strong id="builder-runtime-message">Checking Builder availability…</strong><ul id="builder-runtime-checks" hidden></ul></div>
+        <button type="button" id="builder-runtime-check">Check again</button>
+    </div>
+
+    <div class="collections">
+        <div class="card">
+            <h3>Craft Textbooks</h3>
+            <div class="count" id="craft-count">—</div>
+            <span class="muted">Source documents</span>
+        </div>
+        <div class="card">
+            <h3>Screenplays</h3>
+            <div class="count" id="screenplay-count">—</div>
+            <span class="muted">Source documents</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Add Documents</h2>
+        <p class="muted">Build knowledge handles extraction, classification, embeddings, and database verification.</p>
+
+        <label for="collection">Destination collection</label>
+        <select id="collection">
+            <option value="craft">Craft Textbooks</option>
+            <option value="screenplays">Screenplays</option>
+        </select>
+
+        <div id="drop-zone">
+            <h3>Drag and drop PDF files</h3>
+            <p class="muted" id="file-selection-help">Select one or more craft books</p>
+            <input type="file" id="file-input"
+                   accept=".pdf,application/pdf" multiple hidden>
+            <button id="browse-button">Browse files</button>
+        </div>
+
+        <h3>Selected Documents</h3>
+        <div id="file-list">No files selected.</div>
+
+        <div id="film-metadata" hidden>
+            <h3>Screenplay details</h3>
+            <p class="muted">Add one screenplay at a time so these details stay with the correct source.</p>
+            <p id="film-selected" class="inventory-filename"></p>
+            <label for="film-title">Film title</label><input id="film-title" type="text" maxlength="200" autocomplete="off">
+            <label for="film-year">Release year</label><input id="film-year" type="number" min="1888" max="2100" step="1">
+            <fieldset><legend>Genres (select all applicable)</legend><div id="film-genres"></div></fieldset>
+        </div>
+
+        <div class="actions">
+            <button type="button" id="process-button" hidden disabled>Build selected source</button>
+            <button type="button" id="upload-button" disabled>Build knowledge</button>
+        </div>
+
+        <p id="upload-status" class="muted" role="status">Choose your PDFs, then build knowledge. Progress appears below.</p>
+        <p id="job-status" role="status" class="muted"></p>
+    </div>
+
+    <div class="card" id="builder-progress">
+        <div class="builder-section-heading"><h2>Processing progress</h2><button type="button" id="builder-refresh-jobs">Refresh progress</button></div>
+        <p class="muted">Jobs continue when you leave this page. Return here to inspect progress or resume a paused job.</p>
+        <div id="builder-jobs-list">Loading processing jobs…</div>
+    </div>
+
+    <div class="card" id="builder-retrieval">
+        <h2>Test retrieval</h2>
+        <p class="muted">Ask a writing question and inspect the original passages. Select your new source to verify its knowledge is available.</p>
+        <form id="builder-search-form">
+            <div class="builder-search-options">
+                <div><label for="builder-search-collection">Collection</label><select id="builder-search-collection"><option value="craft">Craft Textbooks</option><option value="screenplays">Screenplays</option></select></div>
+                <div><label for="builder-search-mode">Search method</label><select id="builder-search-mode"><option value="combined">Combined</option><option value="explanation">Explanations</option><option value="passage">Original passages</option></select></div>
+            </div>
+            <label for="builder-search-source">Source</label><select id="builder-search-source"><option value="">All indexed sources</option></select>
+            <label for="builder-search-query">Writing question</label><textarea id="builder-search-query" rows="3" minlength="3" maxlength="2000" required placeholder="How can scene headings and action paragraphs make a scene easier to follow?"></textarea>
+            <div class="actions"><button type="submit" id="builder-search-submit">Search knowledge</button></div>
+        </form>
+        <p id="builder-search-status" class="muted" role="status" aria-live="polite"></p>
+        <div id="builder-search-results"></div>
+    </div>
+
+    <div class="card">
+        <h2>Document Inventory</h2>
+        <p class="muted">Saved sources and their processing status. Previously uploaded documents can be built here too.</p>
+        <button id="load-sources">Refresh inventory</button>
+        <div id="saved-documents"></div>
+    </div>
+
+</section>
+
+<section id="writer" class="page" hidden>
+  <div class="studio-shell">
+    <aside class="navigation" aria-label="Projects and scenes">
+      <div class="project-picker">
+        <label class="eyebrow" for="project-select">PROJECT</label>
+        <div class="project-picker-row">
+          <select id="project-select" aria-label="Project"><option value="">Loading projects…</option></select>
+          <button id="new-project-button" class="icon-button" aria-label="New project" title="New project">+</button>
+        </div>
+      </div>
+      <div class="nav-heading"><span class="eyebrow">SCENES</span><span id="scene-count" class="count"></span></div>
+      <div id="scene-list" class="scene-list" role="navigation" aria-label="Scenes"></div>
+      <button id="new-scene-button" class="new-scene-button"><span aria-hidden="true">+</span> New scene</button>
+      <div class="navigation-footer">
+        <button id="project-notes-button" class="nav-utility"><span aria-hidden="true">≡</span> Project notes</button>
+        <span class="provider-note">Written with ChatGPT. Dialogue by you.</span>
+      </div>
+    </aside>
+
+    <div id="workspace" class="workspace">
+      <div class="scene-header">
+        <div class="scene-heading"><span id="project-name" class="eyebrow">YOUR SCREENPLAY</span><h1 id="scene-name">Your next scene</h1></div>
+        <div class="header-actions"><span id="save-status" role="status" class="save-status"></span><button id="save-button" class="button secondary" disabled>Save</button><button id="review-scene-button" class="button secondary" type="button" disabled>Review scene</button><button id="generate-button" class="button primary" disabled><span aria-hidden="true">✦</span> Generate scene</button></div>
+      </div>
+      <div class="workspace-toolbar">
+        <div class="view-tabs" role="tablist" aria-label="Scene view">
+          <button id="screenplay-tab" role="tab" aria-selected="true" aria-controls="screenplay-view" class="view-tab active">Screenplay</button>
+          <button id="scene-outline-tab" role="tab" aria-selected="false" aria-controls="outline-view" class="view-tab">Scene outline</button>
+        </div>
+        <div class="secondary-tools"><button id="research-button" class="text-button">Research</button><button id="history-button" class="text-button">History</button><button id="review-settings-button" class="text-button" type="button">Review settings</button><button id="reviews-button" class="text-button" type="button" disabled>Reviews</button><button id="copy-screenplay-button" class="text-button" type="button" disabled>Copy screenplay</button><button id="export-button" class="text-button" disabled>Export</button></div>
+      </div>
+
+      <section id="writer-studio-status" class="job-status" role="status" aria-live="polite" hidden></section>
+      <div id="run-timing" class="draft-timing" aria-label="Latest generation attempt timing" hidden></div>
+      <section id="clarification" class="clarification" hidden><div class="eyebrow">A QUESTION BEFORE WRITING</div><h2>One detail to settle</h2><p class="muted">Answer below. You can also update your outline before continuing.</p><form id="clarification-form"></form></section>
+      <div id="workspace-error" class="error-banner" role="alert" hidden></div>
+      <section id="draft-preview" class="draft-preview" hidden></section>
+
+      <section id="screenplay-view" class="screenplay-view" role="tabpanel" aria-labelledby="screenplay-tab">
+        <div id="empty-screenplay" class="empty-state"><div class="empty-mark" aria-hidden="true">INT.</div><h2>Start with what happens.</h2><p>Your outline is the brief. ChatGPT researches your craft books and screenplays, then writes the action and places the dialogue blocks for you.</p><button id="start-outline-button" class="button primary">Write your scene outline</button></div>
+        <div id="screenplay-paper" class="screenplay-paper" hidden><div class="paper-topline"><span id="paper-title">SCREENPLAY</span><span id="document-version"></span></div><div id="draft-timing" class="draft-timing" aria-label="Current draft timing" hidden></div><div class="block-edit-hint"><span>Click any screenplay line to select its block and insert, move or delete.</span><button id="undo-block-delete" class="text-button" type="button" hidden>Undo delete</button></div><div id="screenplay" class="screenplay" aria-label="Editable screenplay"></div><div id="add-block-controls" class="add-block-controls"><span class="append-label">Add at end:</span><button id="add-action-button" class="text-button">+ Action</button><button id="add-dialogue-button" class="text-button">+ Dialogue</button><button id="add-heading-button" class="text-button">+ Scene heading</button></div></div>
+      </section>
+
+      <section id="outline-view" class="outline-view" role="tabpanel" aria-labelledby="scene-outline-tab" hidden>
+        <div class="outline-card">
+          <div class="section-heading"><div><span class="eyebrow">YOUR DIRECTION</span><h2>What happens in this scene?</h2></div><span class="small-muted">This is the brief.</span></div>
+          <label class="field-label" for="scene-title">Scene title</label><input id="scene-title" class="title-input" maxlength="200" placeholder="Untitled scene">
+          <label class="field-label" for="scene-outline">Scene outline &amp; notes</label><textarea id="scene-outline" class="outline-input" placeholder="Describe the scene in your own words: what happens, what we should see, and anything that must stay unrevealed. Include your characters by name."></textarea>
+          <details class="scene-notes-details"><summary>Additional scene notes <span class="small-muted">optional</span></summary><label class="field-label" for="scene-notes">Notes for this scene</label><textarea id="scene-notes" placeholder="Anything useful beyond the outline. Existing scene direction is kept here."></textarea></details>
+          <div class="cast-section"><div class="cast-heading"><label class="field-label" for="character-name">Characters</label><span class="small-muted">Names only. Add them here or mention them in your outline.</span></div><div id="character-list" class="character-list"></div><form id="character-form" class="inline-form"><input id="character-name" maxlength="200" placeholder="Character name" aria-label="Character name"><button class="button secondary" type="submit">Add</button></form></div>
+          <p class="outline-footnote">ChatGPT handles the research and action prose. You write the dialogue. New drafts stay in the scene’s history.</p>
+        </div>
+      </section>
+    </div>
+
+    <aside id="inspector" class="inspector" aria-label="Supporting material" hidden><div class="inspector-header"><h2 id="inspector-title"></h2><button id="close-inspector" class="icon-button" aria-label="Close side panel">×</button></div><div id="inspector-content" class="inspector-content"></div></aside>
+  </div>
+    <dialog id="review-settings" aria-labelledby="review-settings-title">
+    <form id="review-preferences">
+      <span class="eyebrow">WRITER</span>
+      <h2 id="review-settings-title">Review settings</h2>
+      <label>Review scope
+        <select name="scope"><option value="auto">Auto · focus on small edits</option><option value="scene">Whole scene</option></select>
+      </label>
+      <p>Auto checks the whole scene first, then focuses on small edits. Choose Whole scene for all craft checks every time.</p>
+      <label>Research
+        <select name="depth"><option value="lean">Lean · about 6K tokens</option><option value="standard">Standard · about 14K tokens</option><option value="deep">Deep · available context</option></select>
+      </label>
+      <p>Targets cover examples only. Focused reviews halve the Lean and Standard targets. Each review keeps whole passages from both libraries.</p>
+      <div class="option-pair">
+        <label>Reviewer<select name="model"><option value="gpt-6.3-astra">GPT-6.3 Astra</option><option value="gpt-6.2-astra">GPT-6.2 Astra</option></select></label>
+        <label>Reasoning<select name="effort"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></label>
+      </div>
+      <label>Pause new review calls at
+        <select name="reserve"><option value="0.1">0.1% weekly allowance left</option><option value="5">5% left</option><option value="10">10% left</option><option value="20">20% left</option><option value="30">30% left</option><option value="50">50% left</option></select>
+      </label>
+      <p>Checked before each call. A call already underway can cross this threshold.</p>
+      <label class="refresh-choice"><input type="checkbox" name="refresh"> Search again on the next review</label>
+      <p>Unchanged reviews reopen free. Reusing research takes one call. A new search and full review take two.</p>
+      <div class="dialog-actions"><button id="cancel-review-settings" type="button" class="button secondary">Cancel</button><button class="button primary" type="submit">Save settings</button></div>
+    </form>
+  </dialog>
+  <dialog id="name-dialog"><form id="name-form"><span id="name-dialog-eyebrow" class="eyebrow">WRITER</span><h2 id="name-dialog-title">New project</h2><label id="name-dialog-label" class="field-label" for="name-input">Title</label><input id="name-input" maxlength="200" required autocomplete="off"><div class="dialog-actions"><button id="cancel-name-button" class="button secondary" type="button">Cancel</button><button class="button primary" type="submit">Create</button></div></form></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</section>
+
+<section id="jobs" class="page" hidden>
+    <h1>Processing Jobs</h1>
+    <p class="muted">All timestamps use Coordinated Universal Time (UTC). Older jobs show submission and last-update times where execution timestamps were not recorded.</p>
+    <details class="card">
+        <summary>Earlier Writer job history</summary>
+        <p class="muted">Archived runs from the previous engine. Current scene writing is in the Writer tab.</p>
+        <div id="writer-jobs-list" aria-live="polite">Loading archived runs…</div>
+    </details>
+    <div class="card">
+        <h2>Knowledge Builder jobs</h2>
+        <div id="jobs-list" aria-live="polite">Loading jobs…</div>
+        <div class="jobs-footer"><button id="refresh-jobs">Refresh jobs</button></div>
+    </div>
+</section>
+
+</main>
+
+<script src="/static/studio.js?v=exchange-edits1"></script>
+<script src="/static/app.js?v=draft-timestamps1"></script>
+</body>
+</html>

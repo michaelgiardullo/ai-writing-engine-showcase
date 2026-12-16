@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screenplay writing window</title>
+<link rel="stylesheet" href="/static/writer-revision.css?v=1">
+<script defer src="/static/writer-revision.js?v=1"></script>
+</head>
+<body>
+<header class="toolbar">
+  <div class="title"><strong id="scene-title">Writing window</strong><span id="revision-version"></span></div>
+  <div class="controls">
+    <label class="check"><input id="sync-scroll" type="checkbox" checked> Link scrolling</label>
+    <button id="revision-help" type="button">Editing guide</button>
+    <button id="revision-fullscreen" type="button">Full screen</button>
+    <button id="revision-close" type="button">Close</button>
+    <button id="writer-revision-save" class="primary" type="button" disabled>Save revision</button>
+  </div>
+</header>
+<main class="pages" aria-label="Screenplay comparison">
+  <div class="pane-head generated-head"><strong>GENERATED · READ ONLY</strong><select id="writer-generated-select" aria-label="Generated draft version" disabled><option>Loading…</option></select></div>
+  <div class="pane-head author-head"><strong>YOUR REVISION · EDITABLE</strong><span id="author-caption">Your saved working copy</span></div>
+  <textarea class="page generated" id="writer-generated-text" aria-label="Original AI generated screenplay" readonly spellcheck="false"></textarea>
+  <textarea class="page author" id="writer-revision-text" aria-label="Your editable screenplay revision" readonly spellcheck="true" maxlength="2000000"></textarea>
+</main>
+<footer><span id="writer-document-status" role="status" aria-live="polite" data-state="loading">Loading…</span><button type="button" id="revision-import" hidden>Open generated draft for writing</button><button type="button" id="writer-revision-reset" disabled>Reset unsaved changes</button></footer>
+<dialog id="guide"><div class="guide-top"><h2>Editing guide</h2><button id="guide-close" type="button">Done</button></div>
+<p>Blank lines separate screenplay elements. Write <code>@RIVER</code> or a registered uppercase character name on its own line, followed by optional parenthetical and dialogue.</p>
+<pre>@RIVER
+(quietly)
+The lights are back on.
+
+@SKY
+Then we can open the hall.</pre>
+<p>Keep existing <code>[[AREA N]]</code> markers to preserve conversation notes. Remove or replace the six-star placeholder when a dialogue area is complete. Prefix ambiguous action with <code>!</code>; a backslash escapes a literal line or internal blank line. Editing markers are not printed in the saved screenplay.</p>
+<label class="check"><input type="checkbox" id="writer-revision-remove"> Allow removal of conversation notes when deleting their AREA markers</label></dialog>
+</body>
+</html>
